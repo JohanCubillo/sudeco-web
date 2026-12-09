@@ -6,7 +6,7 @@
    - portal: enlace del portal donde las familias consultan su trámite
    ========================================================================== */
 const SUDECO = {
-  whatsapp: '',
+  whatsapp: '50663902187',
   mensajeWhatsapp: 'Hola SUDECO, quiero información sobre el bono de vivienda.',
   telefono: '',
   correo: '',

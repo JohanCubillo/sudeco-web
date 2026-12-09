@@ -85,6 +85,9 @@
 
     escena.appendChild(renderer.domElement);
     figura.classList.add('tres-listo');
+    // Si el teléfono descarta el 3D (por ejemplo al volver de otra app con poca memoria), vuelve el techo en imagen.
+    renderer.domElement.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); figura.classList.remove('tres-listo'); visible = false; });
+    renderer.domElement.addEventListener('webglcontextrestored', function () { figura.classList.add('tres-listo'); visible = true; ajustar(); });
 
     // ---------- Tamaño y cámara ----------
     function ajustar() {
