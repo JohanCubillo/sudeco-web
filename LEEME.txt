@@ -13,6 +13,8 @@ img/                  Logo, letras del logo (logo-letras.png) y los íconos de l
 img/obras/            Fotos de la galería "Nuestras obras", ya con el logo en la esquina.
                       obra-XX.jpg = completa (visor); obra-XX-c.jpg y obra-XX-m.jpg = recortes 4:3 (galería).
 fuentes/              Letra Archivo (licencia libre OFL, incluida).
+img/iconos/           Íconos de Font Awesome Free 6.7.2 (CC BY 4.0, licencia incluida):
+                      WhatsApp, Facebook, TikTok, Instagram, teléfono, correo, oficina y horario.
 
 Para verla: doble clic en index.html. Con doble clic, la animación 3D necesita internet
 (el navegador no deja cargar Three.js desde el disco); sin internet se ve el logo normal.

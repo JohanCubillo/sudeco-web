@@ -65,6 +65,7 @@ const SUDECO = {
   if (redes) {
     let alguna = false;
     redes.querySelectorAll('[data-red]').forEach((li) => {
+      if (li.dataset.red === 'whatsapp') { li.hidden = numero.length < 8; alguna = alguna || !li.hidden; return; }
       const url = String(SUDECO[li.dataset.red] || '').trim();
       if (!/^https:\/\//.test(url)) { li.hidden = true; return; }
       const a = li.querySelector('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; alguna = true;
