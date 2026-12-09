@@ -9,8 +9,8 @@ const SUDECO = {
   whatsapp: '50663902187',
   mensajeWhatsapp: 'Hola SUDECO, quiero información para construir.',
   mensajeBono: 'Hola SUDECO, quiero información sobre el bono de vivienda.',
-  telefono: '',
-  correo: '',
+  telefono: '4034-6044',
+  correo: 'administrativo@sudecocr.com',
   direccion: '',
   horario: '',
   facebook: 'https://www.facebook.com/ConstructoraSudeco/',   // enlaces completos (https://...)
@@ -37,7 +37,7 @@ const SUDECO = {
 
   // Datos de contacto.
   const destinos = {
-    telefono: (v) => 'tel:' + v.replace(/[^\d+]/g, ''),
+    telefono: (v) => { const d = v.replace(/[^\d+]/g, ''); return 'tel:' + (/^\d{8}$/.test(d) ? '+506' + d : d); },
     correo: (v) => 'mailto:' + v,
     facebook: (v) => v,
     instagram: (v) => v,
