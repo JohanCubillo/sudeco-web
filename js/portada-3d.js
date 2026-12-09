@@ -21,10 +21,15 @@
   // Primero la copia que viene con el sitio; si no se puede (por ejemplo al abrir el archivo
   // con doble clic), la de jsDelivr. Si ninguna carga, queda el logo normal.
   var local = new URL('vendor/three.module.min.js', document.currentScript ? document.currentScript.src : location.href).href;
+  // Three.js pesa: se carga cuando la página ya terminó de abrir, para no atrasar lo primero que se ve.
+  function cargar() {
   import(local)
     .catch(function () { return import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js'); })
     .then(iniciar)
     .catch(function () { /* sin 3D: queda el logo normal */ });
+  }
+  if (document.readyState === 'complete') setTimeout(cargar, 150);
+  else window.addEventListener('load', function () { setTimeout(cargar, 150); }, { once: true });
 
   function iniciar(THREE) {
     // ---------- Ladrillos a partir del mapa ----------
@@ -80,7 +85,6 @@
 
     escena.appendChild(renderer.domElement);
     figura.classList.add('tres-listo');
-    var letras = figura.querySelector('.letras');
 
     // ---------- Tamaño y cámara ----------
     function ajustar() {
@@ -110,7 +114,6 @@
       }
       inicio = performance.now() / 1000;
       construido = false;
-      if (letras) letras.classList.remove('visible');
       pedirCuadro();
     }
     function suaveSalida(t) { return 1 - Math.pow(1 - t, 3); }
@@ -186,7 +189,7 @@
       renderer.render(mundo, camara);
 
       if (listos < total) seguir = true;
-      else if (!construido) { construido = true; if (letras) letras.classList.add('visible'); }
+      else if (!construido) { construido = true; }
       // sin ratón se mantiene el vaivén mientras la portada está a la vista
       if (!reducido && !raton.dentro && raton.nx === 0) seguir = true;
       if (seguir) pedirCuadro();
@@ -204,7 +207,7 @@
     window.addEventListener('resize', ajustar);
 
     ajustar();
-    if (reducido) { construido = true; if (letras) letras.classList.add('visible'); pedirCuadro(); }
+    if (reducido) { construido = true; pedirCuadro(); }
     else construir();
   }
 })();

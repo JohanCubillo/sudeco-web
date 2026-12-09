@@ -3,7 +3,7 @@
 
 @font-face {
   font-family: "Archivo";
-  src: url("../fuentes/archivo-variable.woff") format("woff");
+  src: url("../fuentes/archivo-variable.woff2") format("woff2"), url("../fuentes/archivo-variable.woff") format("woff");
   font-weight: 100 900;
   font-stretch: 62% 125%;
   font-display: swap;
@@ -89,15 +89,12 @@ p { margin: 0; }
 .acciones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
 
 .portada-logo { margin: 0; display: grid; justify-items: center; }
-.escena { position: relative; width: 100%; }
+/* La escena tiene desde el principio el mismo tamaño que el techo en 3D: al cargar Three.js no se mueve nada */
+.escena { position: relative; width: 100%; aspect-ratio: 640 / 300; }
 .escena canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
-.escena-respaldo { width: min(100%, 520px); margin-inline: auto; }
-.letras { display: none; }
-/* Con 3D: la escena tiene la forma del techo y las letras aparecen al terminar de construir */
-.tres-listo .escena { aspect-ratio: 640 / 300; }
+.escena-respaldo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .tres-listo .escena-respaldo { display: none; }
-.tres-listo .letras { display: block; width: 100%; margin-top: -.6rem; opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
-.tres-listo .letras.visible { opacity: 1; transform: none; }
+.letras { display: block; width: 100%; margin-top: -.6rem; }
 
 
 /* Franja de lo que hacemos */
@@ -234,7 +231,7 @@ p { margin: 0; }
   .marca img { width: 70px; }
   .barra-fila { min-height: 70px; }
   .acciones .boton { width: 100%; }
-  .tres-listo .letras { display: none; }  /* en el celular el logo completo ya está en la barra de arriba */
+  .letras { display: none; }  /* en el celular el logo completo ya está en la barra de arriba */
   .paso { padding-left: 3.6rem; }
   .paso::before { font-size: 2.6rem; }
   .modalidades > div { grid-template-columns: 1fr; gap: .4rem; }
@@ -247,7 +244,7 @@ p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .paso, .paso::before, .tres-listo .letras, .foto img { transition: none; }
+  .paso, .paso::before, .foto img { transition: none; }
 }
 @media print {
   .barra, .acciones, .contacto .boton { display: none; }
