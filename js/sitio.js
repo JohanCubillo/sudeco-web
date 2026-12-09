@@ -13,9 +13,9 @@ const SUDECO = {
   correo: '',
   direccion: '',
   horario: '',
-  facebook: '',     // enlace completo, por ejemplo 'https://www.facebook.com/...'
+  facebook: 'https://www.facebook.com/ConstructoraSudeco/',   // enlaces completos (https://...)
   instagram: '',
-  tiktok: '',
+  tiktok: 'https://www.tiktok.com/@constructora_sudeco',
   portal: ''
 };
 
@@ -53,7 +53,7 @@ const SUDECO = {
     if (enlace) {
       enlace.href = destinos[campo](valor);
       const red = ['facebook', 'instagram', 'tiktok'].indexOf(campo) >= 0;
-      if (campo !== 'portal') enlace.textContent = red ? 'Ver nuestra página' : valor;
+      if (campo !== 'portal') enlace.textContent = red ? (campo === 'tiktok' ? '@constructora_sudeco' : 'Constructora Sudeco') : valor;
       if (red || campo === 'portal') { enlace.target = '_blank'; enlace.rel = 'noopener'; }
     } else if (texto) {
       texto.textContent = valor;
