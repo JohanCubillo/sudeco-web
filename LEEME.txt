@@ -1,0 +1,60 @@
+SITIO WEB DE SUDECO CONSTRUCTORA
+================================
+
+Qué hay en esta carpeta
+-----------------------
+index.html            La página completa (una sola página con secciones).
+css/estilos.css       Colores, letras y diseño (verde y gris del logo).
+js/sitio.js           Datos de contacto y la parte interactiva.
+js/portada-3d.js      Animación de la portada: el techo del logo se arma con ladrillos (Three.js).
+js/techo-ladrillos.js Mapa de ladrillos sacado del logo (generado; no editar a mano).
+js/vendor/            Three.js 0.160 (licencia MIT, incluida) para que no dependa de internet.
+img/                  Logo, letras del logo (logo-letras.png) y los íconos de la pestaña.
+img/obras/            Fotos de la galería "Nuestras obras", ya con el logo en la esquina.
+                      obra-XX.jpg = completa (visor); obra-XX-c.jpg y obra-XX-m.jpg = recortes 4:3 (galería).
+fuentes/              Letra Archivo (licencia libre OFL, incluida).
+
+Para verla: doble clic en index.html. Con doble clic, la animación 3D necesita internet
+(el navegador no deja cargar Three.js desde el disco); sin internet se ve el logo normal.
+Publicada en GitHub Pages funciona completa, sin depender de otros sitios.
+
+La animación respeta la opción "reducir movimiento" del sistema (muestra el techo ya armado)
+y si el equipo no tiene WebGL se ve el logo normal. Clic en el techo: se vuelve a construir.
+
+
+ANTES DE PUBLICARLA: datos que faltan
+-------------------------------------
+1. Abra js/sitio.js con el Bloc de notas y complete el bloque SUDECO al inicio:
+     whatsapp: '506XXXXXXXX'   (solo números, con 506 delante)
+     telefono, correo, direccion, horario, facebook, portal
+   Lo que quede vacío no se muestra. Mientras el WhatsApp esté vacío,
+   los botones "Escribir por WhatsApp" llevan a la sección de contacto.
+
+2. Confirme con la gerencia que estos textos describen bien lo que hace SUDECO:
+   - Que revisan el caso, arman el expediente y acompañan con la entidad autorizada.
+   - Que dan acceso a un portal para ver el avance (si no, borre esa frase en
+     "¿Cómo sé en qué va mi trámite?").
+   - "En los expedientes que llevamos, esta revisión suele tomar entre tres y
+     cinco semanas": sale de los casos reales de SUDECO en BonoAlerta
+     (mediana de 24 días entre "revisado por la entidad" y "aprobado").
+
+3. Los montos y condiciones del bono son los publicados por el BANHVI en 2026
+   (ingreso familiar entre 485.019 y 1.940.076 colones, bono regular hasta
+   9.300.000, vivienda hasta 76.500.000). Revíselos cada año.
+
+
+Cómo publicarla
+---------------
+Es un sitio estático: no necesita base de datos ni servidor especial.
+Sirve cualquier hosting que acepte archivos HTML, por ejemplo:
+- El hosting del dominio de la empresa (sudecocr.com): subir la carpeta
+  completa por el administrador de archivos o FTP, dentro de public_html.
+- GitHub Pages, Netlify o Cloudflare Pages (gratis).
+Suba todo junto, respetando las carpetas css, js, img y fuentes.
+
+Galería de obras
+----------------
+Las fotos se recortan, se achican y llevan el logo de SUDECO en la esquina (sobre una placa
+blanca). Las fotos de WhatsApp no traen ubicación, y al prepararlas se les quita cualquier dato extra.
+Para agregar fotos nuevas: mándelas por el chat y se preparan igual. Use solo fotos con permiso
+de las familias y donde no se reconozca a nadie.
