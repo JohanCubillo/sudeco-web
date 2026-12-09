@@ -98,6 +98,16 @@ p { margin: 0; }
 .letras { display: block; width: 100%; margin-top: -.6rem; }
 
 
+/* Dos formas de construir */
+.servicios { padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.servicios-grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+.servicio { display: flex; flex-direction: column; gap: .8rem; padding: clamp(1.4rem, 3vw, 2rem); border: 1px solid var(--linea); border-radius: 18px; background: #fff; }
+.servicio h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); font-weight: 800; font-stretch: 78%; }
+.servicio p { color: var(--gris); max-width: 34rem; }
+.servicio::before { content: ""; width: 2.8rem; height: 5px; border-radius: 3px; background: var(--verde); }
+.servicio:last-child::before { background: var(--carbon); }
+.servicio-enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: auto; padding-top: .6rem; font-weight: 650; }
+
 /* Franja de lo que hacemos */
 .franja { background: var(--lima); border-block: 1px solid #d3e6bf; padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
 .franja-grilla { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
@@ -210,8 +220,12 @@ p { margin: 0; }
 /* Pie */
 .pie { padding: 2.5rem 0 3rem; background: #fff; border-top: 1px solid var(--linea); }
 .pie-grilla { display: grid; grid-template-columns: auto 1fr; gap: .6rem 2rem; align-items: start; color: var(--gris); font-size: .95rem; }
-.pie-grilla img { grid-row: span 3; width: 96px; }
+.pie-grilla img { grid-row: span 4; width: 96px; }
 .pie-fuentes, .pie-legal { font-size: .88rem; }
+.redes { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.redes[hidden], .redes li[hidden] { display: none; }
+.redes a { display: inline-block; padding: .35rem .9rem; border: 1.5px solid var(--linea); border-radius: 999px; color: var(--carbon); font-weight: 600; font-size: .92rem; text-decoration: none; }
+.redes a:hover { border-color: var(--monte); color: var(--monte); }
 
 /* Pantallas medianas y pequeñas */
 @media (max-width: 960px) {
@@ -222,7 +236,7 @@ p { margin: 0; }
   .entrada { margin-inline: auto; }
   .acciones { justify-content: center; }
   .barra-fila { justify-content: space-between; }
-  .franja-grilla, .requisitos-grilla, .preguntas-grilla, .contacto-grilla { grid-template-columns: 1fr; }
+  .franja-grilla, .requisitos-grilla, .preguntas-grilla, .contacto-grilla, .servicios-grilla { grid-template-columns: 1fr; }
   .obra { grid-template-columns: 1fr; gap: 1.5rem; }
   .obra-intro { position: static; }
   .obras-cabeza { flex-direction: column; align-items: flex-start; }

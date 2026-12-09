@@ -7,12 +7,15 @@
    ========================================================================== */
 const SUDECO = {
   whatsapp: '50663902187',
-  mensajeWhatsapp: 'Hola SUDECO, quiero información sobre el bono de vivienda.',
+  mensajeWhatsapp: 'Hola SUDECO, quiero información para construir.',
+  mensajeBono: 'Hola SUDECO, quiero información sobre el bono de vivienda.',
   telefono: '',
   correo: '',
   direccion: '',
   horario: '',
-  facebook: '',
+  facebook: '',     // enlace completo, por ejemplo 'https://www.facebook.com/...'
+  instagram: '',
+  tiktok: '',
   portal: ''
 };
 
@@ -24,7 +27,7 @@ const SUDECO = {
   const numero = String(SUDECO.whatsapp || '').replace(/\D/g, '');
   document.querySelectorAll('[data-whatsapp]').forEach((enlace) => {
     if (numero.length >= 8) {
-      enlace.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(SUDECO.mensajeWhatsapp);
+      enlace.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(enlace.dataset.mensaje || SUDECO.mensajeWhatsapp);
       enlace.target = '_blank';
       enlace.rel = 'noopener';
     } else {
@@ -37,6 +40,8 @@ const SUDECO = {
     telefono: (v) => 'tel:' + v.replace(/[^\d+]/g, ''),
     correo: (v) => 'mailto:' + v,
     facebook: (v) => v,
+    instagram: (v) => v,
+    tiktok: (v) => v,
     portal: (v) => v
   };
   document.querySelectorAll('[data-datos] [data-campo]').forEach((fila) => {
@@ -47,12 +52,25 @@ const SUDECO = {
     const texto = fila.querySelector('p');
     if (enlace) {
       enlace.href = destinos[campo](valor);
-      if (campo !== 'portal') enlace.textContent = campo === 'facebook' ? 'Ver nuestra página' : valor;
-      if (campo === 'facebook' || campo === 'portal') { enlace.target = '_blank'; enlace.rel = 'noopener'; }
+      const red = ['facebook', 'instagram', 'tiktok'].indexOf(campo) >= 0;
+      if (campo !== 'portal') enlace.textContent = red ? 'Ver nuestra página' : valor;
+      if (red || campo === 'portal') { enlace.target = '_blank'; enlace.rel = 'noopener'; }
     } else if (texto) {
       texto.textContent = valor;
     }
   });
+
+  // Redes sociales en el pie: solo las que tengan enlace.
+  const redes = document.querySelector('[data-redes]');
+  if (redes) {
+    let alguna = false;
+    redes.querySelectorAll('[data-red]').forEach((li) => {
+      const url = String(SUDECO[li.dataset.red] || '').trim();
+      if (!/^https:\/\//.test(url)) { li.hidden = true; return; }
+      const a = li.querySelector('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; alguna = true;
+    });
+    redes.hidden = !alguna;
+  }
 
   // Orientación de requisitos (no sustituye el estudio de la entidad autorizada).
   const casillas = Array.from(document.querySelectorAll('.chequeo input[type="checkbox"]'));
@@ -63,7 +81,7 @@ const SUDECO = {
     a.dataset.whatsapp = '';
     a.textContent = texto;
     if (numero.length >= 8) {
-      a.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(SUDECO.mensajeWhatsapp);
+      a.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(SUDECO.mensajeBono);
       a.target = '_blank'; a.rel = 'noopener';
     } else {
       a.href = '#contacto';

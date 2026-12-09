@@ -26,7 +26,8 @@ ANTES DE PUBLICARLA: datos que faltan
 -------------------------------------
 1. Abra js/sitio.js con el Bloc de notas y complete el bloque SUDECO al inicio:
      whatsapp: '506XXXXXXXX'   (solo números, con 506 delante)
-     telefono, correo, direccion, horario, facebook, portal
+     telefono, correo, direccion, horario, facebook, instagram, tiktok, portal
+   (las redes van con el enlace completo, que empiece con https://)
    Lo que quede vacío no se muestra. Mientras el WhatsApp esté vacío,
    los botones "Escribir por WhatsApp" llevan a la sección de contacto.
 
