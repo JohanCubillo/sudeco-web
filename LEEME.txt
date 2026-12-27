@@ -12,6 +12,8 @@ js/vendor/            Three.js 0.160 (licencia MIT, incluida) para que no depend
 img/                  Logo, letras del logo (logo-letras.png) y los íconos de la pestaña.
 img/obras/            Fotos de la galería "Nuestras obras", ya con el logo en la esquina.
                       obra-XX.jpg = completa (visor); obra-XX-c.jpg y obra-XX-m.jpg = recortes 4:3 (galería).
+casas/                Modelos de casas en 3D (página aparte: sudecocr.com/casas/). Usa Three.js 0.170,
+                      incluido en casas/three/. El WhatsApp lo toma de js/sitio.js.
 fuentes/              Letra Archivo (licencia libre OFL, incluida).
 img/iconos/           Íconos de Font Awesome Free 6.7.2 (CC BY 4.0, licencia incluida):
                       WhatsApp, Facebook, TikTok, Instagram, teléfono, correo, oficina y horario.

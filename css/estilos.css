@@ -295,3 +295,9 @@ p { margin: 0; }
 [data-campo="horario"] span { --ico: var(--ico-clock); }
 [data-campo="portal"] span::before { display: none; }
 .redes a { padding: .45rem 1rem; }
+
+/* Aviso de los modelos en 3D (carpeta casas/) */
+.modelos-aviso { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 28px; padding: 22px 26px; border-radius: var(--radio); background: var(--lima); }
+.modelos-aviso > div { flex: 1 1 320px; }
+.modelos-aviso h3 { margin: 0; }
+.modelos-aviso p { margin: 4px 0 0; }
