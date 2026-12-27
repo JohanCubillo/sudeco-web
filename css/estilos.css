@@ -301,3 +301,12 @@ p { margin: 0; }
 .modelos-aviso > div { flex: 1 1 320px; }
 .modelos-aviso h3 { margin: 0; }
 .modelos-aviso p { margin: 4px 0 0; }
+
+/* Menú con ocho enlaces: en pantallas medianas se compacta para que quepa en una línea */
+.menu a, .barra .boton { white-space: nowrap; }
+.marca { flex: none; }
+@media (max-width: 1230px) {
+  .menu { gap: 1rem; }
+  .menu a { font-size: .9rem; }
+  .menu a[href="#modalidades"], .menu a[href="#preguntas"] { display: none; }
+}
