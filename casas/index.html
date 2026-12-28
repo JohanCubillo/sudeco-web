@@ -110,7 +110,7 @@ const carga=(()=>{const c=document.getElementById('cargador'),g=i=>document.getE
  const pone=(x,t)=>{if(ya)return;v=Math.max(v,x);g('c-bar').style.transform='scaleX('+v+')';if(t)g('c-txt').textContent=t};
  const nota=(t,b)=>{if(ya)return;g('c-nota').textContent=t;g('c-nota').hidden=false;if(b)g('c-ac').hidden=false};
  const vistos=new Set();try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(e.name.includes('/casas/three/'))vistos.add(e.name);let k=0;for(const n of vistos)k+=n.endsWith('three.module.min.js')?.5:.22/15;pone(.06+k)}).observe({type:'resource',buffered:true})}catch{}
- const lento=setTimeout(()=>nota('La conexión está lenta. Puede tardar un poco más.'),12000);
+ const lento=setTimeout(()=>nota(v<.8?'La conexión está lenta. Puede tardar un poco más.':'Este equipo necesita un poco más de tiempo.'),12000);
  const falla=()=>{if(ya)return;clearTimeout(lento);g('c-txt').textContent='No se pudieron cargar las casas';g('c-bar').parentElement.hidden=true;nota('Revise su conexión a internet e intente otra vez.',true);c.querySelector('.c-techo').style.animation='none'};
  addEventListener('error',e=>{if(e.target===window?!/ResizeObserver/.test(e.message)&&!/sitio[.]js/.test(e.filename):e.target.type==='module')falla()},true);
  c.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
@@ -468,6 +468,9 @@ function grass(){if(grassMesh){scene.remove(grassMesh);grassMesh.geometry.dispos
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));grassMesh=new T.Mesh(g,LM);grassMesh.receiveShadow=true;scene.add(grassMesh)}
 
 const GEO={},PIEL={};let LM;
+let listo=false,vista=false,alEstar=null;
+/* Prepara los efectos en paralelo antes del primer cuadro, para que la página no se congele */
+async function calienta(){try{const l=[];if(S.alta&&comp)R.setRenderTarget(comp.renderTarget1);l.push(R.compileAsync(scene,cam));if(S.alta&&comp){const q=new T.Scene(),ge=new T.PlaneGeometry(2,2);for(const m of[gtao.gtaoMaterial,gtao.pdMaterial,gtao.copyMaterial,gtao.blendMaterial,gtao.depthRenderMaterial])if(m)q.add(new T.Mesh(ge,m));R.setRenderTarget(gtao.gtaoRenderTarget);l.push(R.compileAsync(q,cam))}R.setRenderTarget(null);await Promise.race([Promise.all(l),new Promise(k=>setTimeout(k,8000))])}catch(e){console.warn(e)}R?.setRenderTarget(null);listo=true}
 function init(){
  const cv=$('view');R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NeutralToneMapping;
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();const d=document.createElement('div');d.id='wait';d.style.background='#fff';d.innerHTML='<p>El celular cerró la vista 3D para ahorrar memoria.</p><button type="button" style="min-height:48px;margin-top:12px;font-weight:700">Volver a cargar</button>';d.querySelector('button').onclick=()=>location.reload();cv.parentElement.append(d)});
@@ -480,11 +483,11 @@ function init(){
  glassM=new T.MeshStandardMaterial({color:'#2a3034',roughness:.04,metalness:.55,transparent:true,opacity:.74,envMapIntensity:1.15,emissive:'#ffc98a',emissiveIntensity:0,depthWrite:false});
  hemi=new T.HemisphereLight('#dfeeff','#8b8f68',.3);sun=new T.DirectionalLight('#fff',3);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:75});sun.shadow.bias=-.0003;sun.shadow.normalBias=.025;scene.add(hemi,sun,sun.target);
  lampG=new T.Group();lamp=[0,1,2,3].map(()=>{const l=new T.PointLight('#ffd6a3',0,10,1.7);lampG.add(l);return l});scene.add(lampG);
- world();buildQuality();build();new ResizeObserver(fit).observe(cv.parentElement);fit();$('wait').remove();walkInput();
- let last=0,fr=0,sum=0;R.setAnimationLoop(t=>{const dt=Math.min(.1,(t-last)/1000||.016);
+ world();buildQuality();build();new ResizeObserver(fit).observe(cv.parentElement);fit();walkInput();calienta();
+ let last=0,fr=0,sum=0;R.setAnimationLoop(t=>{if(!listo){last=t;return}const dt=Math.min(.1,(t-last)/1000||.016);
   if(!S.fija&&fr<46&&!document.hidden){need=2;if(++fr>4)sum+=t-last;const av=sum/Math.max(1,fr-4);if(S.alta&&((fr>8&&av>140)||(fr===46&&av>50))){S.alta=false;buildQuality();grass();ui()}}last=t;
   if(S.mode==='recorrer'){if(walk(dt))need=2}else{if(want){need=2;const k=1-Math.pow(.004,dt);cam.position.lerp(want.p,k);ctl.target.lerp(want.t,k);if(cam.position.distanceTo(want.p)<.03)want=null}ctl.update()}
-  if(need>0){need--;S.alta?comp.render():R.render(scene,cam)}})}
+  if(need>0){need--;S.alta?comp.render():R.render(scene,cam);if(!vista){vista=true;$('wait')?.remove();alEstar?.()}}})}
 
 function world(){
  const W=new T.Group();scene.add(W);
@@ -562,7 +565,7 @@ $('hours').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.hour=b.
 for(const id of['verja','am','esp','alt'])$(id).onchange=e=>{S[id]=e.target.checked;const r=S.mode==='recorrer'&&R&&[cam.position.clone(),yaw,pit];if(R){build();if(r){cam.position.copy(r[0]);yaw=r[1];pit=r[2];walk(.001)}}cost()};
 $('alta').onchange=e=>{S.alta=e.target.checked;S.fija=true;try{localStorage.setItem('casas-calidad',S.alta?'alta':'liviana')}catch{}ui();if(R){buildQuality();grass();need=3}};
 const start=d=>{try{const q=localStorage.getItem('casas-calidad');if(q){S.fija=true;S.alta=q==='alta'}}catch{}if(d?.S&&M[d.S.m]){Object.assign(S,d.S);}ui();cost();try{init();paint();if(S.mode!=='fachada')applyMode(false)}catch(e){console.error(e);R=null;const w=$('wait');if(w)w.textContent='Este navegador no pudo mostrar la casa en 3D. En la página de inicio puede ver fotos de nuestras obras.'}};
-carga.pone(.85,'Armando la casa…');requestAnimationFrame(()=>setTimeout(()=>{start({});requestAnimationFrame(()=>requestAnimationFrame(carga.fin))},40));
+carga.pone(.85,'Armando la casa…');requestAnimationFrame(()=>setTimeout(()=>{alEstar=carga.fin;start({});if(!R)carga.fin()},40));
 }
 </script>
 </body>
